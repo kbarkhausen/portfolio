@@ -8,6 +8,11 @@ on:
 permissions:
   contents: write
 
+# The recipe book repo also pushes here; run deploys one at a time so none is lost.
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: false
+
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
@@ -22,6 +27,19 @@ jobs:
 
       - name: Install dependencies
         run: npm install
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Redraw the recipe book image from the current PDF (its cover shows the recipe count and date).
+      # If this fails, the image already in the repo is used.
+      - name: Make recipe book cover image
+        continue-on-error: true
+        run: |
+          pip install --quiet pypdfium2 pillow
+          python scripts/make-book-cover.py "public/assets/My Recipe Book.pdf" public/images/my-recipe-book-cover.webp
 
       - name: Build
         run: npm run build
