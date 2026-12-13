@@ -14,8 +14,8 @@ const FactRow = ({ label, children }) => (
 );
 
 const Hero = () => (
-  <section className="grid gap-12 pb-20 pt-10 sm:pt-16 xl:grid-cols-12 xl:gap-10">
-    <div className="min-w-0 xl:col-span-8">
+  <section className="grid gap-12 pb-20 pt-10 sm:pt-16 lg:grid-cols-12 lg:gap-10">
+    <div className="min-w-0 lg:col-span-7 xl:col-span-8">
       {aboutTabs(profile.resume)}
 
       <div className="mt-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-8">
@@ -64,7 +64,7 @@ const Hero = () => (
       </div>
     </div>
 
-    <aside className="max-w-xl self-end xl:col-span-4 xl:max-w-none" aria-label="At a glance">
+    <aside className="max-w-xl self-end lg:col-span-5 lg:max-w-none xl:col-span-4" aria-label="At a glance">
       <dl className="rounded-3xl border border-rule bg-paper-raised px-6 py-3 shadow-[0_24px_48px_-32px_rgba(15,30,51,0.4)]">
         <FactRow label="Now">
           <span className="flex items-start gap-2">

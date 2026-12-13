@@ -151,10 +151,10 @@ const TopNav = () => {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a href={`mailto:${profile.email}`} className="btn-primary hidden sm:inline-flex !py-2">
+          <Link to="/contact" className="btn-primary hidden sm:inline-flex !py-2">
             <Mail className="h-4 w-4" aria-hidden="true" />
             Get in touch
-          </a>
+          </Link>
           <button
             type="button"
             className="grid h-10 w-10 place-items-center rounded-full text-ink hover:bg-white lg:hidden"
@@ -209,10 +209,10 @@ const TopNav = () => {
               </li>
             ))}
             <li className="py-4 sm:hidden">
-              <a href={`mailto:${profile.email}`} className="btn-primary">
+              <Link to="/contact" className="btn-primary">
                 <Mail className="h-4 w-4" aria-hidden="true" />
                 Get in touch
-              </a>
+              </Link>
             </li>
           </ul>
         </nav>

@@ -9,6 +9,7 @@ import ArticlesPage from './pages/ArticlesPage';
 import BooksPage from './pages/BooksPage';
 import { DownloadsPage, OtherPage, NotFoundPage } from './pages/ResourcePages';
 import { AiResourcesPage, AiNewsPage } from './pages/AiPages';
+import ContactPage from './pages/ContactPage';
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
@@ -40,6 +41,7 @@ const App = () => (
           <Route path="/ai/resources" element={<AiResourcesPage />} />
           <Route path="/ai/news" element={<AiNewsPage />} />
           <Route path="/other" element={<OtherPage />} />
+          <Route path="/contact" element={<ContactPage />} />
 
           {/* Addresses used by the previous version of the site */}
           <Route path="/about" element={<Navigate to="/" replace />} />
